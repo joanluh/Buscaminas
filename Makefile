@@ -1,12 +1,22 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c23
-SRC = Window.c Logic.c Events.c ClickOperatorButtons.c Debug.c
+CFLAGS = -Wall -Wextra -std=c23 -Iinclude
+vpath %.c src src/ui src/logic src/debug
+SRC = src/ui/Window.c src/logic/Logic.c src/logic/Events.c src/logic/ClickOperatorButtons.c src/debug/Debug.c
+OBJ = $(patsubst %.c,obj/%.o,$(notdir $(SRC)))
 TARGET = minas.exe
 
 all: $(TARGET)
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+obj/%.o: %.c
+	@if not exist obj mkdir obj
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(TARGET): $(OBJ)
+	$(CC) $(OBJ) -o $(TARGET)
 
 clean:
-	del $(TARGET)
+	-@if exist obj rmdir /S /Q obj
+	-@if exist $(TARGET) del /Q $(TARGET)
+
+print:
+	@echo OBJ = $(OBJ)

@@ -1,8 +1,8 @@
 # depslib dependency file v1.0
-1776039751 source:c:\users\josea\onedrive\documentos\code_blocks\minas\events.c
+1790979382 source:c:\users\josea\onedrive\documentos\code_blocks\minas\events.c
 	"Utilities.h"
 
-1776042242 c:\users\josea\onedrive\documentos\code_blocks\minas\header.h
+1790982565 c:\users\josea\onedrive\documentos\code_blocks\minas\header.h
 	<windows.h>
 	<stdlib.h>
 	<time.h>
@@ -10,18 +10,18 @@
 	<stdbool.h>
 	<string.h>
 
-1776041567 source:c:\users\josea\onedrive\documentos\code_blocks\minas\window.c
+1790981461 source:c:\users\josea\onedrive\documentos\code_blocks\minas\window.c
 	"Header.h"
 
-1776037490 c:\users\josea\onedrive\documentos\code_blocks\minas\utilities.h
+1790977378 c:\users\josea\onedrive\documentos\code_blocks\minas\utilities.h
 	"Header.h"
 
-1776041567 source:c:\users\josea\onedrive\documentos\code_blocks\minas\logic.c
+1790982244 source:c:\users\josea\onedrive\documentos\code_blocks\minas\logic.c
 	"Utilities.h"
 
-1776041567 source:c:\users\josea\onedrive\documentos\code_blocks\minas\clickoperatorbuttons.c
+1790982279 source:c:\users\josea\onedrive\documentos\code_blocks\minas\clickoperatorbuttons.c
 	"Utilities.h"
 
-1776042082 source:c:\users\josea\onedrive\documentos\code_blocks\minas\debug.c
+1790982400 source:c:\users\josea\onedrive\documentos\code_blocks\minas\debug.c
 	"Utilities.h"
 
