@@ -2,11 +2,14 @@
 #include "Utilities.h"
 
 int counter = 0;
-char fileNameL[] = "Logic.c";
+
+#ifdef __DEBUG_FUNCTIONS
+    static char fileName[] = "Logic.c";
+#endif
 
 int randomBox(){
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion randomBox() \n\t- archivo %s\n\t- type : int\n",fileNameL);
+        printf("- En funcion randomBox() \n\t- archivo %s\n\t- type : int\n",fileName);
     #endif // __DEBUG_FUNCTIONS
 
     int random = rand() % __MAX_BUTTONS-1;
@@ -25,7 +28,7 @@ int randomBox(){
 
 void OnClick(HWND hwnd, int box){
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion OnClick(HWND hwnd, [ %d ]) \n\t- archivo %s\n\t- type : void\n",box, fileNameL);
+        printf("- En funcion OnClick(HWND hwnd, [ %d ]) \n\t- archivo %s\n\t- type : void\n",box, fileName);
     #endif // __DEBUG_FUNCTIONS
 
     if(flag){
@@ -46,7 +49,7 @@ void OnClick(HWND hwnd, int box){
 
 bool searchBoxes(int box, bool inDebug){
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion searchBoxes([ %d ], [ %s ]) \n\t- archivo %s\n\t- type : bool\n",box, ((inDebug) ? "true" : "false"), fileNameL);
+        printf("- En funcion searchBoxes([ %d ], [ %s ]) \n\t- archivo %s\n\t- type : bool\n",box, ((inDebug) ? "true" : "false"), fileName);
     #endif // __DEBUG_FUNCTIONS
 
     int neighboringPositions[8] = {-19,-20,-21,-1,1,19,20,21};
@@ -62,12 +65,11 @@ bool searchBoxes(int box, bool inDebug){
         }
     }
 
-    for(int i=0; i<sizeof(neighboringPositions)/sizeof(i); i++){
-        if(inDebug){
-            #ifdef __DEBUG_BOX
-                printf(" - Iteracion no. %d\n",(i+1));
-            #endif // __DEBUG_BOX
-        }
+    for(int i=0; i<(int)(sizeof(neighboringPositions)/sizeof(i)); i++){
+        #ifdef __DEBUG_BOX
+            printf(" - Iteracion no. %d\n",(i+1));
+        #endif // __DEBUG_BOX
+        
         boxCopy = box + neighboringPositions[i];
         if ((boxCopy < 0) || (boxCopy > __MAX_BUTTONS)) continue;
 
@@ -79,8 +81,8 @@ bool searchBoxes(int box, bool inDebug){
                 if(inDebug){
                     #ifdef __DEBUG_BOX
                         printf("   - Mina encontrada en : %d\n",randomBoxes[j]);
-                        counter++;
                     #endif // __DEBUG_BOX
+                    counter++;
                 }
             }
         }
@@ -93,7 +95,7 @@ bool searchBoxes(int box, bool inDebug){
 
 void mineExplosion(HWND hwnd){
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion mineExplosion(HWND hwnd) \n\t- archivo Logic.c\n\t- type : void\n");
+        printf("- En funcion mineExplosion(HWND hwnd) \n\t- archivo %s\n\t- type : void\n", fileName);
     #endif // __DEBUG_FUNCTIONS
 
     for (int i=0; i<__MAX_RANDOMS; i++){
@@ -104,7 +106,7 @@ void mineExplosion(HWND hwnd){
 
 void showMinesNearby(HWND hwnd, int box){
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion showMinesNearby(HWND hwnd, [ %d ]) \n\t- archivo %s\n\t- type : void\n",box,fileNameL);
+        printf("- En funcion showMinesNearby(HWND hwnd, [ %d ]) \n\t- archivo %s\n\t- type : void\n",box,fileName);
     #endif // __DEBUG_FUNCTIONS
 
     char boxStr[3];
@@ -115,10 +117,10 @@ void showMinesNearby(HWND hwnd, int box){
 
 void WinGame(HWND hwnd){
     #ifdef __DEBUG_FUNCTIONS
-        printf("   - En funcion WinGame(HWND hwnd) \n\t- archivo %s\n\t- type : void\n",fileNameL);
+        printf("   - En funcion WinGame(HWND hwnd) \n\t- archivo %s\n\t- type : void\n",fileName);
     #endif // __DEBUG_FUNCTIONS
 
-    if(globalCounter >= (__MAX_BUTTONS)-realNumberOfMines){
+    if((int)globalCounter >= ((__MAX_BUTTONS)-realNumberOfMines)){
         inGame = false;
         #ifdef __DEBUG_ALL
             printf("\n\n   -   Contador global : %d\n   -   Juego terminado con exito\n\n\n",globalCounter);

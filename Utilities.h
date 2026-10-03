@@ -6,7 +6,7 @@
     #ifdef __GCC
         void OnClick(HWND,int);
         bool searchBoxes(int,bool);
-        void mineExplosion();
+        void mineExplosion(HWND);
         void showMinesNearby(HWND,int);
         void WinGame(HWND);
 

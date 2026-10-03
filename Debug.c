@@ -1,13 +1,13 @@
 #define __GCC
 #include "Utilities.h"
 
-void showError(char*);
-
-char fileNameD[] = "Debug.c";
+#ifdef __DEBUG_FUNCTIONS
+    static char fileName[] = "Debug.c";
+#endif
 
 int countMinesInLive(){
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion countMinesInLive() \n\t- archivo %s\n\t- type : int\n", fileNameD);
+        printf("- En funcion countMinesInLive() \n\t- archivo %s\n\t- type : int\n", fileName);
     #endif // __DEBUG_FUNCTIONS
 
     #ifdef __CLEAR_CONSOLE
@@ -37,7 +37,7 @@ void showMinesDebug(HWND hwnd){
     #endif // __DEBUG_BOX
 
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion showMinesDebug(HWND hwnd) \n\t- archivo %s\n\t- type : void\n", fileNameD);
+        printf("- En funcion showMinesDebug(HWND hwnd) \n\t- archivo %s\n\t- type : void\n", fileName);
     #endif // __DEBUG_FUNCTIONS
 
     int counter_mines = 0;
@@ -45,7 +45,7 @@ void showMinesDebug(HWND hwnd){
 
     for(int i=0; i<(__MAX_BUTTONS); i++){
         if (!searchBoxes(i,false)){
-            printf (" - casilla verificada - [%d]\n",i);
+            printf (" - casilla descartada - [%d]\n",i);
             counter_boxes++;
             showMinesNearby(hwnd,i);
         } else {
@@ -55,6 +55,9 @@ void showMinesDebug(HWND hwnd){
     }
 
     printf("\nMinas Encontradas : %d\nCasillas Libres : %d\nCasillas Verificadas : %d\n",counter_mines, counter_boxes,(counter_mines+counter_boxes));
+    #ifdef __DEBUG_ALL
+        debugingAll = !debugingAll;
+    #endif
 }
 
 void showBox(HWND hwnd, int box){
@@ -63,7 +66,7 @@ void showBox(HWND hwnd, int box){
     #endif // __DEBUG_BOX
 
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion showBox(HWND hwnd, [ %d ]) \n\t- archivo %s\n\t- type : void\n",box, fileNameD);
+        printf("- En funcion showBox(HWND hwnd, [ %d ]) \n\t- archivo %s\n\t- type : void\n",box, fileName);
     #endif // __DEBUG_FUNCTIONS
 
     printf("casilla %d presionada : \n\n",box);
@@ -78,43 +81,4 @@ void showBox(HWND hwnd, int box){
                 puts(" - No se encontraron minas\n");
         showMinesNearby(hwnd,box);
     }
-
-    /*
-    int neighboringPositions[8] = {-19,-20,-21,-1,1,19,20,21};
-    int boxCopy = 0;
-    int current_col = box % 20;
-
-    for (int i=0; i<__MAX_RANDOMS; i++){
-        if(box == randomBoxes[i]) {
-            printf(" - La casilla presionada [%d] es una mina\n",randomBoxes[i]);
-            SetWindowText(GetDlgItem(hwnd,box),"X");
-            return;
-        }
-    }
-
-    printf("Verificacion de casillas circundantes:\n");
-    for (int i=0; i<sizeof(neighboringPositions)/sizeof(i); i++){
-        printf(" - Iteracion no. %d\n",(i+1));
-        boxCopy = box + neighboringPositions[i];
-        if ((boxCopy < 0) || (boxCopy > __MAX_BUTTONS)) continue;
-
-        int neighbor_col = boxCopy % 20;
-        if (abs(current_col - neighbor_col) > 1) continue;
-
-        for(int j=0; j<__MAX_RANDOMS; j++){
-            if (boxCopy == randomBoxes[j]) {
-                printf("   - Mina encontrada en : %d\n",randomBoxes[j]);
-                counter++;
-            }
-        }
-    }
-
-
-    puts("\n\nResultados:\n");
-    (counter > 8) ? puts(" - Fallo en el conteo de minas (conteo irregular), vuelve a intentarlo\n"):
-        (counter != 0) ? printf(" - Minas encontradas : %d",counter) :
-            puts(" - No se encontraron minas");
-    showMinesNearby(hwnd,box);
-    */
 }
-

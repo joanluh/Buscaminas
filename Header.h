@@ -1,3 +1,7 @@
+// C:\> mingw32-make  ->  para crear el ejecutable .exe
+// C:\> .\minas.exe  ->  para ejecutar el programa
+// C:\> mingw32-make clean  ->  para borrar el ejecutable .exe
+
 #ifndef HEADER_H
     #define HEADER_H
     #define __MAX_RANDOMS 80
@@ -14,9 +18,13 @@
 
     //#define __DEBUG_BOX
     //#define __DEBUG_ALL
-    #define __DEBUG_FUNCTIONS
+    //#define __DEBUG_FUNCTIONS
 
-    //define __CLEAR_CONSOLE
+    //#define __CLEAR_CONSOLE
+
+    #ifdef __DEBUG_ALL
+        extern bool debugingAll;
+    #endif
 
     int randomBox();
 

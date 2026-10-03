@@ -7,9 +7,18 @@ bool inGame = true;
 unsigned int globalCounter = 0;
 int realNumberOfMines = 0;
 
-char fileNameW[] = "Window.c";
+#ifdef __DEBUG_ALL
+    bool debugingAll = true;
+#endif
+
+#ifdef __DEBUG_FUNCTIONS
+    static char fileName[] = "Window.c";
+#endif
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd){
+    (void)hPrevInstance;
+    (void)lpCmdLine;
+
     srand((unsigned int)time(NULL));
     unsigned int x = 0;
     unsigned int y = 0;
@@ -20,7 +29,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     realNumberOfMines = countMinesInLive();
 
     #ifdef __DEBUG_FUNCTIONS
-        printf("- En funcion WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) \n\t- archivo %s\n\t- function main\n\n\n",fileNameW);
+        printf("- En funcion WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) \n\t- archivo %s\n\t- function main\n\n\n",fileName);
     #endif // __DEBUG_FUNCTIONS
 
     WNDCLASS ventana = {0};
