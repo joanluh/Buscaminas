@@ -14,9 +14,9 @@
 
     //#define __DEBUG_BOX
     //#define __DEBUG_ALL
-    //#define __DEBUG_FUNCTIONS
+    #define __DEBUG_FUNCTIONS
 
-    //#define __CLEAR_CONSOLE
+    //define __CLEAR_CONSOLE
 
     int randomBox();
 

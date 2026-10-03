@@ -7,16 +7,20 @@ bool inGame = true;
 unsigned int globalCounter = 0;
 int realNumberOfMines = 0;
 
+char fileNameW[] = "Window.c";
+
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd){
     srand((unsigned int)time(NULL));
     unsigned int x = 0;
     unsigned int y = 0;
     unsigned int BTN = 0;
-    for (int i=0; i<__MAX_RANDOMS; i++) randomBoxes[i] = randomBox();
+    for (int i=0; i<__MAX_RANDOMS; i++){
+        randomBoxes[i] = randomBox();
+    }
     realNumberOfMines = countMinesInLive();
 
     #ifdef __DEBUG_FUNCTIONS
-     printf("   - En funcion WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) - archivo Window.c\n      - function main\n");
+        printf("- En funcion WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) \n\t- archivo %s\n\t- function main\n\n\n",fileNameW);
     #endif // __DEBUG_FUNCTIONS
 
     WNDCLASS ventana = {0};
