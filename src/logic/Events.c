@@ -32,6 +32,8 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMessage, WPARAM wParam, LPARAM lPar
             #elif defined(__DEBUG_ALL)
                 if (debugingAll){
                     showMinesDebug(hwnd);
+                } else {
+                    showBox(hwnd, (int)wParam);
                 }
                 break;
             #endif

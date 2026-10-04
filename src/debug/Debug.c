@@ -1,9 +1,11 @@
 #define __GCC
 #include "Utilities.h"
+#include "Arrays.h"
 
 #ifdef __DEBUG_FUNCTIONS
     static char fileName[] = "Debug.c";
 #endif
+
 
 int countMinesInLive(){
     #ifdef __DEBUG_FUNCTIONS
@@ -44,7 +46,7 @@ void showMinesDebug(HWND hwnd){
     int counter_boxes = 0;
 
     for(int i=0; i<(__MAX_BUTTONS); i++){
-        if (!searchBoxes(i,false)){
+        if (!searchBoxes(i,true)){
             printf (" - casilla descartada - [%d]\n",i);
             counter_boxes++;
             showMinesNearby(hwnd,i);
@@ -82,3 +84,10 @@ void showBox(HWND hwnd, int box){
         showMinesNearby(hwnd,box);
     }
 }
+
+void debugRandoms(){
+    printIntArray(randomBoxes, __MAX_RANDOMS);
+    orderByAsc(randomBoxes, __MAX_RANDOMS);
+    orderByDesc(randomBoxes, __MAX_RANDOMS);
+}
+

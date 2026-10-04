@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c23 -Iinclude
-vpath %.c src src/ui src/logic src/debug
-SRC = src/ui/Window.c src/logic/Logic.c src/logic/Events.c src/logic/ClickOperatorButtons.c src/debug/Debug.c
+vpath %.c src src/ui src/logic src/debug src/std
+SRC = src/ui/Window.c src/logic/Logic.c src/logic/Events.c src/logic/ClickOperatorButtons.c src/debug/Debug.c src/std/arrays.c
 OBJ = $(patsubst %.c,obj/%.o,$(notdir $(SRC)))
 TARGET = minas.exe
 

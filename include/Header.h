@@ -17,10 +17,11 @@
     #include <string.h>
 
     //#define __DEBUG_BOX
-    //#define __DEBUG_ALL
+    #define __DEBUG_ALL
     //#define __DEBUG_FUNCTIONS
+    //#define __DEBUG_RANDOMS
 
-    //#define __CLEAR_CONSOLE
+    #define __CLEAR_CONSOLE
 
     #ifdef __DEBUG_ALL
         extern bool debugingAll;
@@ -38,6 +39,9 @@
     void showMinesDebug(HWND);
     int countMinesInLive();
     void showBox(HWND,int);
+
+    void debugRandoms();
+
     #ifdef __MAIN
         LRESULT CALLBACK WindowProc(HWND,UINT,WPARAM,LPARAM);
     #endif // __MAIN

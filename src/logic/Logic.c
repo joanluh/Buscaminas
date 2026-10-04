@@ -1,5 +1,6 @@
 #define __GCC
 #include "Utilities.h"
+#include "Arrays.h"
 
 int counter = 0;
 
@@ -12,13 +13,13 @@ int randomBox(){
         printf("- En funcion randomBox() \n\t- archivo %s\n\t- type : int\n",fileName);
     #endif // __DEBUG_FUNCTIONS
 
-    int random = rand() % __MAX_BUTTONS-1;
-    for(int i=0; i<__MAX_RANDOMS; i++){
-        if(random == randomBoxes[i]){
-            random = rand() % __MAX_BUTTONS-1;
-            i--;
-        }
-    }
+    int random;
+    bool exists;
+    do {
+        random = rand() % __MAX_BUTTONS;
+        exists = existInIntArray(randomBoxes, __MAX_RANDOMS, random);
+    } while (exists);
+    return random;
 
     #ifdef __DEBUG_FUNCTIONS
         printf("\t\t- return [%d]\n",random);
@@ -66,9 +67,11 @@ bool searchBoxes(int box, bool inDebug){
     }
 
     for(int i=0; i<(int)(sizeof(neighboringPositions)/sizeof(i)); i++){
-        #ifdef __DEBUG_BOX
-            printf(" - Iteracion no. %d\n",(i+1));
-        #endif // __DEBUG_BOX
+        if(inDebug){
+            #ifdef __DEBUG_BOX
+                printf(" - Iteracion no. %d\n",(i+1));
+            #endif // __DEBUG_BOX
+        }
         
         boxCopy = box + neighboringPositions[i];
         if ((boxCopy < 0) || (boxCopy > __MAX_BUTTONS)) continue;
@@ -77,8 +80,15 @@ bool searchBoxes(int box, bool inDebug){
         if (abs(current_col - neighbor_col) > 1) continue;
 
         for(int j=0; j<__MAX_RANDOMS; j++){
+            
             if (boxCopy == randomBoxes[j]){
                 if(inDebug){
+                    #ifdef __DEBUG_ALL
+                        if (!debugingAll){
+                            printf("   - Mina encontrada en : %d\n",randomBoxes[j]);
+                        }
+                    #endif
+
                     #ifdef __DEBUG_BOX
                         printf("   - Mina encontrada en : %d\n",randomBoxes[j]);
                     #endif // __DEBUG_BOX
